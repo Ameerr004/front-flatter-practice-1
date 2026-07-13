@@ -15,14 +15,12 @@ placeholder rectangle there — there is no artwork to export.
 
 ## Architecture
 
-Three layers, with dependencies pointing in one direction only:
+Layers, with dependencies pointing in one direction only:
 
 ```
 screens/  widgets/     UI — draws things, holds no business rules
      |  events down, states up
-bloc/                  logic — decides what happens
-     |
-repository/            data — where dishes come from
+bloc/                  logic — decides what happens, and holds the menu
      |
 models/                plain data shapes
 ```
@@ -32,13 +30,11 @@ replaced without touching the other.
 
 ```
 lib/
-  main.dart                     MultiBlocProvider + RepositoryProvider
+  main.dart                     MultiBlocProvider
   core/app_theme.dart           colours, asset paths, theme
   models/
     food.dart                   a dish
     cart_item.dart              a dish + a quantity
-  repository/
-    food_repository.dart        the menu (local, no backend)
   bloc/
     food/                       food_bloc + event + state
     cart/                       cart_bloc + event + state
@@ -49,6 +45,9 @@ lib/
   screens/
     splash / onboarding / home / food_details / cart
 ```
+
+There is no repository layer: the menu is a local list inside `FoodBloc._fetchFoods()`,
+which is the single method that would change if the dishes ever came from an API.
 
 ## Why BLoC — removing the prop drilling
 
@@ -123,9 +122,9 @@ so stepping below one **removes the row**.
 | `CartItemRemoved` | Drops the row |
 | `CartCleared` | Empties the cart once an order is placed |
 
-`FoodBloc` handles `FoodRequested`, which calls `FoodRepository.fetchFoods()` and emits a
-`FoodState` whose `status` is `loading`, `success` or `failure` — mutually exclusive by
-construction, so a spinner and an error can never show at once.
+`FoodBloc` handles `FoodRequested`, which loads the menu and emits a `FoodState` whose
+`status` is `loading`, `success` or `failure` — mutually exclusive by construction, so a
+spinner and an error can never show at once.
 
 Derived values are getters on `CartState`, not recalculated in widgets:
 

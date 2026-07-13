@@ -7,7 +7,7 @@ sealed class FoodEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Asks the repository for the list of dishes.
+/// Asks for the list of dishes.
 class FoodRequested extends FoodEvent {
   const FoodRequested();
 }
