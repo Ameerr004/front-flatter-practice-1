@@ -7,18 +7,14 @@ import '../../models/food.dart';
 part 'food_event.dart';
 part 'food_state.dart';
 
-/// Loads the menu and exposes it as a state the widgets can switch on:
-/// loading, success or failure.
 class FoodBloc extends Bloc<FoodEvent, FoodState> {
   FoodBloc() : super(const FoodState()) {
     on<FoodRequested>(_onFoodRequested);
   }
 
-  /// The menu is local for now. If this ever comes from an API, this is the
-  /// method that changes; nothing else in the app has to.
   Future<List<Food>> _fetchFoods() async {
     await Future<void>.delayed(const Duration(milliseconds: 600));
-    return const [
+    return [
       Food(
         id: 'burger-1',
         name: 'Beef Burger',
@@ -28,7 +24,7 @@ class FoodBloc extends Bloc<FoodEvent, FoodState> {
             'stacked in a toasted sesame bun.',
         price: 8.5,
         rating: 4.7,
-        deliveryMinutes: 20,
+
         image: AppAssets.burger,
       ),
       Food(

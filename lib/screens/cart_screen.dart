@@ -83,7 +83,7 @@ class CartScreen extends StatelessWidget {
                         // 0 removes the row, matching the design's cart.
                         minimum: 0,
                         onChanged: (value) => context.read<CartBloc>().add(
-                          CartQuantityChanged(item.food.id, value),
+                          CartQuantityChanged((item.food.id ??"" ), value),
                         ),
                       ),
                     );

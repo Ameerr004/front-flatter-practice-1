@@ -9,7 +9,7 @@ class CartItem extends Equatable {
   final Food food;
   final int quantity;
 
-  double get total => food.price * quantity;
+  double get total => (food.price ?? 0) * quantity;
 
   CartItem copyWith({int? quantity}) =>
       CartItem(food: food, quantity: quantity ?? this.quantity);

@@ -18,13 +18,10 @@ class FoodDetailsScreen extends StatefulWidget {
 }
 
 class _FoodDetailsScreenState extends State<FoodDetailsScreen> {
-  /// Local to this screen: it is the amount the user is about to add, and only
-  /// becomes cart state once they press the button.
+ 
   int _quantity = 1;
 
-  /// The snackbar outlives this screen, so its action can still fire while the
-  /// cart is already on top. Only push when this screen is the visible one,
-  /// otherwise a second, identical cart would be stacked on the first.
+  
   void _openCart() {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     final isVisible = ModalRoute.of(context)?.isCurrent ?? false;
@@ -82,16 +79,16 @@ class _FoodDetailsScreenState extends State<FoodDetailsScreen> {
                 borderRadius: BorderRadius.circular(24),
               ),
               clipBehavior: Clip.antiAlias,
-              child: Image.asset(food.image, fit: BoxFit.contain),
+              child: Image.asset((food.image ?? ""), fit: BoxFit.contain),
             ),
             const SizedBox(height: 24),
             Text(
-              food.restaurant,
+              (food.restaurant ?? ""),
               style: const TextStyle(fontSize: 14, color: AppColors.grey),
             ),
             const SizedBox(height: 8),
             Text(
-              food.name,
+              food.name ?? "",
               style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -100,7 +97,7 @@ class _FoodDetailsScreenState extends State<FoodDetailsScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              food.description,
+              food.description ??"",
               style: const TextStyle(
                 fontSize: 15,
                 color: AppColors.grey,
@@ -145,7 +142,8 @@ class _FoodDetailsScreenState extends State<FoodDetailsScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '\$${(food.price * _quantity).toStringAsFixed(2)}',
+                  //
+                  '\$${(food.price ?? 0 * _quantity).toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,

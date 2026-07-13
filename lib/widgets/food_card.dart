@@ -10,12 +10,8 @@ import '../models/food.dart';
 /// rows inside the cart — one widget, so a change to the dish styling only
 /// has to be made in one place.
 class FoodCard extends StatelessWidget {
-  const FoodCard({
-    super.key,
-    required this.food,
-    this.onTap,
-    this.trailing,
-  }) : _isCompact = false;
+  const FoodCard({super.key, required this.food, this.onTap, this.trailing})
+    : _isCompact = false;
 
   /// Shorter, horizontal variant used by the cart rows.
   const FoodCard.compact({
@@ -57,11 +53,13 @@ class FoodCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
           ),
           clipBehavior: Clip.antiAlias,
-          child: Image.asset(food.image, fit: BoxFit.contain),
+          child: food.image?.isNotEmpty == true
+              ? Image.asset(food.image ?? '', fit: BoxFit.contain)
+              : Container(),
         ),
         const SizedBox(height: 12),
         Text(
-          food.name,
+          food.name ?? '',
           style: const TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.bold,
@@ -70,7 +68,7 @@ class FoodCard extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          food.restaurant,
+          food.restaurant ?? '',
           style: const TextStyle(fontSize: 14, color: AppColors.grey),
         ),
         const SizedBox(height: 8),
@@ -84,7 +82,7 @@ class FoodCard extends StatelessWidget {
             ),
             const Spacer(),
             Text(
-              '\$${food.price.toStringAsFixed(2)}',
+              '\$${(food.price ?? 0).toStringAsFixed(2)}',
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -108,7 +106,7 @@ class FoodCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           clipBehavior: Clip.antiAlias,
-          child: Image.asset(food.image, fit: BoxFit.contain),
+          child: Image.asset((food.image ?? ""), fit: BoxFit.contain),
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -117,7 +115,7 @@ class FoodCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                food.name,
+                food.name ?? "",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -128,7 +126,7 @@ class FoodCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                '\$${food.price.toStringAsFixed(2)}',
+                '\$${(food.price ?? 0).toStringAsFixed(2)}',
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -138,7 +136,7 @@ class FoodCard extends StatelessWidget {
             ],
           ),
         ),
-        ?trailing,
+        if (trailing != null) trailing!,
       ],
     );
   }
